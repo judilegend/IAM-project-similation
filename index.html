@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP CIAM - Démo Biometrique</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- SVG Icons for biometric UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animated Shapes -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <main class="login-container glass-panel">
+        <div class="header">
+            <div class="logo">
+                <i class="fa-solid fa-cloud"></i> SAP CIAM
+            </div>
+            <h1>Gestion d'Identité</h1>
+            <p>Accès sécurisé par Gigya & WebAuthn</p>
+        </div>
+
+        <!-- Initial Screen -->
+        <div id="step-initial" class="step active">
+            <div class="input-group">
+                <label for="username">Nom d'utilisateur</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="username" placeholder="Entrez votre identifiant" autocomplete="username">
+                </div>
+            </div>
+            
+            <button id="btn-login" class="btn primary">
+                Suivant <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div class="divider">
+                <span>ou</span>
+            </div>
+
+            <button id="btn-register" class="btn secondary">
+                Créer un compte
+            </button>
+        </div>
+
+        <!-- Biometric Prompt Screen (Facial Recognition) -->
+        <div id="step-biometric" class="step">
+            <div class="camera-container">
+                <video id="webcam-video" autoplay playsinline muted></video>
+                <div class="face-overlay">
+                    <div class="corner top-left"></div>
+                    <div class="corner top-right"></div>
+                    <div class="corner bottom-left"></div>
+                    <div class="corner bottom-right"></div>
+                    <div class="face-scan-line"></div>
+                </div>
+            </div>
+            <h2 id="biometric-title">Reconnaissance Faciale</h2>
+            <p id="biometric-desc">Veuillez regarder la caméra pour confirmer votre identité.</p>
+            
+            <div class="status-message" id="auth-status">Initialisation de la caméra...</div>
+
+            <button id="btn-cancel" class="btn text-btn">Annuler</button>
+        </div>
+
+        <!-- Success Screen -->
+        <div id="step-success" class="step">
+            <div class="success-icon">
+                <i class="fa-solid fa-check-circle"></i>
+            </div>
+            <h2>Bienvenue !</h2>
+            <p>Authentification biométrique réussie via SAP Gigya API.</p>
+            
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user-shield"></i></div>
+                <div class="details">
+                    <strong id="logged-user">Utilisateur</strong>
+                    <span class="badge">Vérifié par FIDO2</span>
+                </div>
+            </div>
+
+            <button id="btn-logout" class="btn secondary">Déconnexion</button>
+        </div>
+    </main>
+
+    <!-- Gigya Simulation Scripts -->
+    <script src="script.js"></script>
+    <script src="https://cdns.eu1.gigya.com/js/gigya.js?apiKey=M6taqvxG0gCb7VLlnKVx3nfdFplKGDdV"></script>
+
+</body>
+</html>
